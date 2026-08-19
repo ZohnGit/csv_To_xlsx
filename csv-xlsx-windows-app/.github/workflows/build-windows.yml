@@ -13,6 +13,10 @@ jobs:
   build-windows:
     runs-on: windows-latest
 
+    defaults:
+      run:
+        working-directory: csv-xlsx-windows-app
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,6 +26,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: csv-xlsx-windows-app/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -35,4 +40,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: csv-xlsx-windows-installer
-          path: release/**
+          path: csv-xlsx-windows-app/release/**
