@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSV to XLSX Converter</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Windows Desktop Utility</p>
+        <h1>CSV to XLSX Converter</h1>
+        <p class="hero-copy">
+          Convert one CSV to one XLSX, or combine multiple CSV files into one workbook with separate sheets.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>1. Select CSV Files</h2>
+            <p id="mode-hint">Choose one or more CSV files to begin.</p>
+          </div>
+          <button id="pick-files" class="button primary">Choose CSV Files</button>
+        </div>
+        <ul id="input-list" class="file-list"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>2. Choose Output XLSX</h2>
+            <p>Pick where the converted workbook should be saved.</p>
+          </div>
+          <button id="pick-output" class="button secondary">Choose Output Path</button>
+        </div>
+        <label class="field">
+          <span>Output path</span>
+          <input id="output-path" type="text" placeholder="Select an XLSX output file" />
+        </label>
+      </section>
+
+      <section class="panel action-panel">
+        <div>
+          <h2>3. Run Conversion</h2>
+          <p>Values are preserved as text so the original CSV display stays stable in Excel.</p>
+        </div>
+        <button id="run-convert" class="button accent">Convert to XLSX</button>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <p id="status" class="status" data-tone="neutral">Ready.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Last Result</h2>
+        <ul id="activity" class="file-list activity-list"></ul>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+  </html>
